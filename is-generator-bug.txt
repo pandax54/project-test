@@ -1,0 +1,16 @@
+Why this happens
+
+On Node 24, tsx/ESM resolution can pick the import condition for generator-function, which returns a module namespace shape ({ default: fn }) instead of the callable expected by is-generator-function.
+Koa depends on is-generator-function during app.use(), so that interop mismatch triggers TypeError: getGeneratorFunction is not a function.
+Your override to generator-function@1.0.0 works because that version is CJS-only (no exports map ambiguity).
+More elegant/stable approach
+
+Yes: use an LTS Node line for this stack (I pinned Node 20), and enforce Node/npm versions in repo so everyone runs the same toolchain.
+Keep the override for now as a compatibility guard; later you can remove it after verifying upstream deps/tooling fully handle Node 24 + ESM conditions.
+
+Implemented
+
+Added Node pin: .nvmrc
+Enforced npm engine checks: .npmrc
+Locked package manager + engines: package.json
+Validation run: npx tsc --noEmit (passes)

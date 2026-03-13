@@ -1,0 +1,60 @@
+{
+  "name": "enhanced-games-backend",
+  "version": "1.0.0",
+  "description": "Backend API for the Enhanced Games platform",
+  "main": "dist/index.js",
+  "packageManager": "npm@10.9.0",
+  "engines": {
+    "node": ">=20 <21",
+    "npm": ">=10 <11"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typeorm": "typeorm-ts-node-commonjs",
+    "typeorm:migration:generate": "npm run typeorm -- migration:generate src/migrations/$npm_config_name -d src/config/database.ts",
+    "typeorm:migration:run": "npm run typeorm -- migration:run -d src/config/database.ts",
+    "typeorm:migration:revert": "npm run typeorm -- migration:revert -d src/config/database.ts"
+  },
+  "keywords": [],
+  "license": "UNLICENSED",
+  "overrides": {
+    "generator-function": "1.0.0"
+  },
+  "dependencies": {
+    "@koa/router": "^13.1.0",
+    "dotenv": "^16.4.7",
+    "firebase-admin": "^13.0.2",
+    "koa": "^2.15.3",
+    "koa-bodyparser": "^4.4.1",
+    "koa-pino-logger": "^4.0.0",
+    "pg": "^8.13.1",
+    "pino": "^9.6.0",
+    "pino-pretty": "^13.0.0",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^0.3.20",
+    "typeorm-naming-strategies": "^4.1.0",
+    "uuid": "^11.0.5",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.15.18",
+    "@types/koa": "^2.15.0",
+    "@types/koa__router": "^12.0.4",
+    "@types/koa-bodyparser": "^4.3.12",
+    "@types/koa-pino-logger": "^3.0.3",
+    "@types/supertest": "^6.0.2",
+    "@types/uuid": "^10.0.0",
+    "@vitest/coverage-v8": "^3.0.4",
+    "supertest": "^7.0.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "unplugin-swc": "^1.5.9",
+    "vitest": "^3.0.4"
+  }
+}
